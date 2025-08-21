@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinema Dünyası</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Sinema Dünyası</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Ana Sayfa</a></li>
+                <li><a href="#gallery">Galeri</a></li>
+                <li><a href="favorites.html">Favoriler</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+                <li><a href="about.html">Hakkımızda</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <h2>Hoş Geldiniz!</h2>
+        <p>En popüler filmleri ve dizileri keşfedin!</p>
+    </section>
+
+    <section id="gallery">
+        <h2>Film ve Dizi Galerisi</h2>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Film veya dizi ara...">
+        </div>
+        <div class="filter-menu">
+            <button class="filter-btn active" data-filter="all">Tümü</button>
+            <button class="filter-btn" data-filter="aksiyon">Aksiyon</button>
+            <button class="filter-btn" data-filter="komedi">Komedi</button>
+            <button class="filter-btn" data-filter="dram">Dram</button>
+        </div>
+        <div class="gallery-container">
+            <div class="media-card" data-category="aksiyon" data-id="aksiyon">
+                <img src="img/Aksiyon.jpg" alt="Aksiyon Filmi" onerror="this.src='img/placeholder.jpg'">
+                <h3>Aksiyon Filmi</h3>
+                <p>Heyecan dolu bir macera!</p>
+                <a href="aksiyon.html" class="detail-link">Detayları Gör</a>
+                <button class="favorite-btn">Favorilere Ekle</button>
+            </div>
+            <div class="media-card" data-category="komedi" data-id="komedi">
+                <img src="img/Komedi.jpg" alt="Komedi Dizisi" onerror="this.src='img/placeholder.jpg'">
+                <h3>Komedi Dizisi</h3>
+                <p>Kahkahalar garanti!</p>
+                <a href="komedi.html" class="detail-link">Detayları Gör</a>
+                <button class="favorite-btn">Favorilere Ekle</button>
+            </div>
+            <div class="media-card" data-category="dram" data-id="dram">
+                <img src="img/drama.jpg" alt="Dram Filmi" onerror="this.src='img/placeholder.jpg'">
+                <h3>Dram Filmi</h3>
+                <p>Duygusal bir hikaye.</p>
+                <a href="dram.html" class="detail-link">Detayları Gör</a>
+                <button class="favorite-btn">Favorilere Ekle</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Sinema Dünyası. Tüm hakları saklıdır.</p>
+        <div class="social-links">
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Arama
+        const searchInput = document.getElementById('searchInput');
+        const mediaCards = document.querySelectorAll('.media-card');
+        searchInput.addEventListener('input', () => {
+            const searchTerm = searchInput.value.toLowerCase();
+            mediaCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                card.style.display = title.includes(searchTerm) ? 'block' : 'none';
+            });
+        });
+
+        // Filtreleme
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                const filter = button.getAttribute('data-filter');
+                mediaCards.forEach(card => {
+                    card.style.display = (filter === 'all' || card.getAttribute('data-category') === filter) ? 'block' : 'none';
+                });
+            });
+        });
+
+        // Favoriler
+        const favoriteButtons = document.querySelectorAll('.favorite-btn');
+        favoriteButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const card = button.closest('.media-card');
+                const id = card.getAttribute('data-id');
+                const title = card.querySelector('h3').textContent;
+                const image = card.querySelector('img').src;
+                let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+                if (!favorites.some(fav => fav.id === id)) {
+                    favorites.push({ id, title, image });
+                    localStorage.setItem('favorites', JSON.stringify(favorites));
+                    button.textContent = 'Favorilerden Çıkar';
+                } else {
+                    favorites = favorites.filter(fav => fav.id !== id);
+                    localStorage.setItem('favorites', JSON.stringify(favorites));
+                    button.textContent = 'Favorilere Ekle';
+                }
+            });
+        });
+
+        // Favori butonlarını güncelle
+        mediaCards.forEach(card => {
+            const id = card.getAttribute('data-id');
+            const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+            const button = card.querySelector('.favorite-btn');
+            if (favorites.some(fav => fav.id === id)) {
+                button.textContent = 'Favorilerden Çıkar';
+            }
+        });
+    </script>
+</body>
+</html>

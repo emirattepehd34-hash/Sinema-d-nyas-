@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dram Filmi - Sinema Dünyası</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Sinema Dünyası - Dram Filmi</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="index.html#gallery">Galeri</a></li>
+                <li><a href="favorites.html">Favoriler</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+                <li><a href="about.html">Hakkımızda</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="details">
+        <h2>Dram Filmi</h2>
+        <img src="img/drama.jpg" alt="Dram Filmi" class="detail-img" onerror="this.src='img/placeholder.jpg'">
+        <p>Duygusal bir hikaye! Bu dram filmi, dokunaklı sahneleriyle izleyiciyi derinden etkileyecek.</p>
+        <a href="https://www.youtube.com/watch?v=example-dram" target="_blank" class="trailer-link">Fragmanı İzle</a>
+        <a href="index.html#gallery" class="back-link">Galeriye Geri Dön</a>
+
+        <h3>Kullanıcı Yorumları</h3>
+        <form id="comment-form">
+            <label for="comment-name">İsim:</label><br>
+            <input type="text" id="comment-name" name="name" required><br>
+            <label for="comment-text">Yorum:</label><br>
+            <textarea id="comment-text" name="comment" rows="4" required></textarea><br>
+            <button type="submit">Yorum Gönder</button>
+        </form>
+        <div id="comments-container"></div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Sinema Dünyası. Tüm hakları saklıdır.</p>
+        <div class="social-links">
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Yorumları yükle
+        const commentsContainer = document.getElementById('comments-container');
+        const commentForm = document.getElementById('comment-form');
+        const mediaId = 'dram';
+
+        let comments = JSON.parse(localStorage.getItem(`comments_${mediaId}`) || '[]');
+        comments.forEach(comment => {
+            const commentDiv = document.createElement('div');
+            commentDiv.className = 'comment';
+            commentDiv.innerHTML = `<strong>${comment.name}</strong>: ${comment.text}`;
+            commentsContainer.appendChild(commentDiv);
+        });
+
+        commentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('comment-name').value;
+            const text = document.getElementById('comment-text').value;
+
+            comments.push({ name, text });
+            localStorage.setItem(`comments_${mediaId}`, JSON.stringify(comments));
+
+            const commentDiv = document.createElement('div');
+            commentDiv.className = 'comment';
+            commentDiv.innerHTML = `<strong>${name}</strong>: ${text}`;
+            commentsContainer.appendChild(commentDiv);
+
+            commentForm.reset();
+        });
+    </script>
+</body>
+</html>

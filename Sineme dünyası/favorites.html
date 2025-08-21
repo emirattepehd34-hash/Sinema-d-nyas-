@@ -1,0 +1,82 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favoriler - Sinema Dünyası</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Sinema Dünyası - Favoriler</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="index.html#gallery">Galeri</a></li>
+                <li><a href="favorites.html">Favoriler</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+                <li><a href="about.html">Hakkımızda</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="favorites">
+        <h2>Favori Film ve Dizileriniz</h2>
+        <div class="gallery-container" id="favorites-container">
+            <p id="no-favorites" style="display: none;">Henüz favori eklemediniz.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Sinema Dünyası. Tüm hakları saklıdır.</p>
+        <div class="social-links">
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Favorileri yükle
+        const favoritesContainer = document.getElementById('favorites-container');
+        const noFavoritesMessage = document.getElementById('no-favorites');
+        let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+
+        function loadFavorites() {
+            favoritesContainer.innerHTML = ''; // Temizle
+            if (favorites.length === 0) {
+                noFavoritesMessage.style.display = 'block';
+            } else {
+                noFavoritesMessage.style.display = 'none';
+                favorites.forEach(fav => {
+                    const card = document.createElement('div');
+                    card.className = 'media-card';
+                    card.innerHTML = `
+                        <img src="${fav.image}" alt="${fav.title}" onerror="this.src='img/placeholder.jpg'; this.alt='Görsel yüklenemedi';">
+                        <h3>${fav.title}</h3>
+                        <a href="${fav.id === 'aksiyon' ? 'aksiyon.html' : fav.id === 'komedi' ? 'komedi.html' : 'dram.html'}" class="detail-link">Detayları Gör</a>
+                        <button class="favorite-btn" data-id="${fav.id}">Favorilerden Çıkar</button>
+                    `;
+                    favoritesContainer.appendChild(card);
+                });
+            }
+        }
+
+        // İlk yükleme
+        loadFavorites();
+
+        // Favorilerden çıkarma
+        favoritesContainer.addEventListener('click', (e) => {
+            if (e.target.classList.contains('favorite-btn')) {
+                const id = e.target.getAttribute('data-id');
+                favorites = favorites.filter(fav => fav.id !== id);
+                localStorage.setItem('favorites', JSON.stringify(favorites));
+                loadFavorites();
+            }
+        });
+    </script>
+</body>
+</html>
+```

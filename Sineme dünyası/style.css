@@ -1,0 +1,90 @@
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-image: url('img/sinema-arka-plan.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+}
+header, footer {
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+nav a { color: white; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.search-bar { text-align: center; margin: 1rem; }
+.search-bar input { padding: 0.5rem; width: 200px; }
+.filter-menu { text-align: center; margin: 1rem; }
+.filter-btn { padding: 0.5rem 1rem; margin: 0.5rem; cursor: pointer; }
+.filter-btn.active { background-color: #ff4500; color: white; }
+.gallery-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem;
+}
+.media-card {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    padding: 1rem;
+    width: 200px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+.media-card:hover { transform: scale(1.05); }
+.media-card img { width: 100%; border-radius: 10px; }
+.detail-link, .favorite-btn, .trailer-link {
+    display: block;
+    margin: 0.5rem 0;
+    padding: 0.5rem;
+    text-decoration: none;
+    background-color: #ff4500;
+    color: white;
+    border-radius: 5px;
+}
+.detail-link:hover, .favorite-btn:hover, .trailer-link:hover { background-color: #e03e00; }
+#home, #gallery, #details, #favorites, #contact, #about {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 1rem;
+    text-align: center;
+}
+#home h2, #home p, #gallery h2, #favorites h2, #contact h2, #about h2, #about p {
+    color: white;
+}
+.detail-img { width: 300px; border-radius: 10px; }
+#comment-form, #contact form {
+    margin: 1rem;
+}
+#comment-form input, #comment-form textarea, #contact input, #contact textarea {
+    width: 100%;
+    max-width: 400px;
+    padding: 0.5rem;
+    margin: 0.5rem 0;
+}
+#comment-form button, #contact button {
+    padding: 0.5rem 1rem;
+    background-color: #ff4500;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+#comment-form button:hover, #contact button:hover { background-color: #e03e00; }
+.comment { margin: 0.5rem; padding: 0.5rem; background-color: rgba(255, 255, 255, 0.9); border-radius: 5px; }
+.rating { margin: 1rem 0; }
+.rating .fa-star { color: #ccc; cursor: pointer; font-size: 1.2rem; margin: 0 0.2rem; }
+.rating .fa-star.selected { color: #ff4500; }
+@media (max-width: 768px) {
+    .media-card, .detail-img { width: 100%; }
+}
+footer { position: fixed; bottom: 0; width: 100%; }
